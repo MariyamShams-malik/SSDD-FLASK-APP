@@ -1,0 +1,30 @@
+<div class="form-box">
+    <h2>User Profile Information</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.contact_info(placeholder="Contact Number") }}
+        {{ form.message(placeholder="Enter info...") }}
+        <button type="submit">Save Info</button>
+    </form>
+    <hr>
+    <h3>Stored Information</h3>
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <tr>
+            <th>ID</th>
+            <th>Contact</th>
+            <th>Message</th>
+            <th>Actions</th>
+        </tr>
+        {% for item in all_data %}
+        <tr>
+            <td>{{item.sno}}</td>
+            <td>{{item.contact_info}}</td>
+            <td>{{item.message}}</td>
+            <td>
+                <a href="/update/{{item.sno}}">Edit</a> |
+                <a href="/delete/{{item.sno}}" style="color:red;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>

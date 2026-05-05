@@ -1,0 +1,9 @@
+<div class="form-box">
+    <h2>Edit Information</h2>
+    <form action="/update/{{data.sno}}" method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.contact_info() }}
+        {{ form.message() }}
+        <button type="submit">Update Now</button>
+    </form>
+</div>

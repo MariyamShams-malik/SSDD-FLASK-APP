@@ -1,0 +1,27 @@
+<style>
+    body {
+        background-color: #76b852;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: sans-serif;
+    }
+
+    .box {
+        background: white;
+        padding: 40px;
+        border-radius: 5px;
+        width: 300px;
+        text-align: center;
+    }
+</style>
+<div class="box">
+    <h3>Create Account</h3>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.username(placeholder="new username", style="width:100%; margin-bottom:10px;") }}
+        {{ form.password(placeholder="new password", style="width:100%; margin-bottom:10px;") }}
+        <button type="submit" style="background:#4CAF50; color:white; width:100%; padding:10px; border:none;">Register</button>
+    </form>
+</div>
